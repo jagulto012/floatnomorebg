@@ -1,0 +1,78 @@
+<!-- 1. The Container (Add this to your Hero or Section) -->
+<div class="bubble-container" id="bubble-container"></div>
+
+<!-- 2. The Styles -->
+<style>
+  .bubble-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+    /* Adding back the hot tub deep water background */
+    background: linear-gradient(150deg, #071218 0%, #0d2535 40%, #0a3545 100%);
+  }
+
+  .bbl {
+    position: absolute;
+    bottom: -100px;
+    border-radius: 50%;
+    /* Gradient gives the bubble a 3D "refraction" look */
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.2), rgba(93, 216, 234, 0.05));
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.1);
+    animation: bubbleRise linear infinite;
+  }
+
+  @keyframes bubbleRise {
+    0% { 
+      transform: translateY(0) translateX(0); 
+      opacity: 0; 
+    }
+    10% { 
+      opacity: 0.4; 
+    }
+    50% { 
+      /* Adds a slight organic drift to the right */
+      transform: translateY(-50vh) translateX(20px); 
+    }
+    90% { 
+      opacity: 0.2; 
+    }
+    100% { 
+      /* Finishes above the viewport with a slight drift back left */
+      transform: translateY(-120vh) translateX(-10px); 
+      opacity: 0; 
+    }
+  }
+</style>
+
+<!-- 3. The Script -->
+<script>
+  function createBubbles(containerId, count) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    
+    for (let i = 0; i < count; i++) {
+      const bubble = document.createElement('div');
+      bubble.className = 'bbl';
+      
+      // Randomize size, position, and speed
+      const size = Math.random() * 60 + 10; 
+      const left = Math.random() * 100; 
+      const duration = Math.random() * 10 + 7; 
+      const delay = Math.random() * 15; 
+      
+      bubble.style.width = `${size}px`;
+      bubble.style.height = `${size}px`;
+      bubble.style.left = `${left}%`;
+      bubble.style.animationDuration = `${duration}s`;
+      bubble.style.animationDelay = `-${delay}s`; // Negative delay starts them mid-animation
+      
+      container.appendChild(bubble);
+    }
+  }
+
+  // Start the effect
+  createBubbles('bubble-container', 30);
+</script> 
